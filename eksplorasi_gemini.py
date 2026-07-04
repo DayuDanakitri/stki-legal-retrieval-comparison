@@ -1,16 +1,3 @@
-"""
-EKSPLORASI FITUR GEMINI -- File Tunggal
-==========================================
-File ini menyatukan eksplorasi yang sebelumnya terpisah/terduplikasi di
-app.py (fungsi eksplorasi_gemini) dan Exploring_gemini.py. Jalankan file
-ini SENDIRI untuk eksperimen -- TIDAK perlu lagi dipanggil dari app.py
-saat server start (sebelumnya app.py menjalankan eksplorasi_gemini() di
-__main__, ini sebaiknya dipisah dari startup server produksi).
-
-Untuk tiap eksperimen, INPUT dan OUTPUT dicetak eksplisit (revisi dosen:
-"diperjelas input output setiap fiturnya").
-"""
-
 import os
 import json
 import sqlite3
