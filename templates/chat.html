@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Chat &mdash; Cari Hukum Digital{% endblock %}
+{% block content %}
+
+<div class="card">
+  <div class="metode-pilihan" id="metodePilihan">
+    <label data-val="embedding" class="selected">
+      <input type="radio" name="metode" value="embedding" checked> Embedding Gemini
+    </label>
+    <label data-val="tfidf">
+      <input type="radio" name="metode" value="tfidf"> TF-IDF
+    </label>
+    <label data-val="compare">
+      <input type="radio" name="metode" value="compare"> Bandingkan Keduanya
+    </label>
+  </div>
+
+  <div class="search-box">
+    <input type="text" id="kueriInput" placeholder="Contoh: Apa hukuman pencemaran nama baik?">
+    <button class="btn-primary" id="btnCari">Cari</button>
+  </div>
+
+  <button class="btn-secondary" id="btnManual">Lihat Perhitungan Manual TF-IDF</button>
+
+  <p id="statusText" class="loading-text" style="display:none;"></p>
+</div>
+
+<div id="hasilWrapper"></div>
+
+<!-- Modal Perhitungan Manual -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <h3>Perhitungan Manual TF-IDF</h3>
+    <p style="font-size:0.88rem; color:#6b7268;">
+      Dihitung dari kueri yang sedang ada di kotak pencarian. Kolom "Cocok?"
+      membandingkan hasil hitung manual (Python murni) dengan nilai <code>idf_</code>
+      dari <code>TfidfVectorizer</code> (sklearn) pada term yang sama.
+    </p>
+    <div id="manualContent"></div>
+    <button class="btn-secondary" id="btnTutupModal" style="margin-top:14px;">Tutup</button>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+{% endblock %}

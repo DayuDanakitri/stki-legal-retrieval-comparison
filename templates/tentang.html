@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Tentang Metode &mdash; Cari Hukum Digital{% endblock %}
+{% block content %}
+
+<div class="card intro-text">
+  <h2>Cara Kerja Embedding (Gemini)</h2>
+  <p>
+    Setiap pasal diubah menjadi vektor berdimensi tinggi menggunakan model
+    <code>gemini-embedding-001</code>. Vektor ini menangkap <em>makna</em> teks,
+    bukan hanya kata-katanya, sehingga kalimat awam seperti
+    "kena pasal apa kalau sebar video gak senonoh" bisa tetap cocok dengan
+    pasal yang berbunyi formal seperti "muatan yang melanggar kesusilaan".
+  </p>
+  <div class="pipeline">
+    <span class="step">Query</span><span class="arrow">&rarr;</span>
+    <span class="step">Gemini Embedding</span><span class="arrow">&rarr;</span>
+    <span class="step">Cosine Similarity</span><span class="arrow">&rarr;</span>
+    <span class="step">Top-3 Pasal</span><span class="arrow">&rarr;</span>
+    <span class="step">Gemini Flash</span><span class="arrow">&rarr;</span>
+    <span class="step">Jawaban</span>
+  </div>
+</div>
+
+<div class="card intro-text">
+  <h2>Cara Kerja TF-IDF</h2>
+  <p>
+    TF-IDF (Term Frequency &ndash; Inverse Document Frequency) mengukur
+    seberapa penting sebuah kata dalam suatu dokumen relatif terhadap seluruh
+    korpus. Kata yang sering muncul di satu pasal tapi jarang muncul di pasal
+    lain akan mendapat bobot tinggi. Pencocokan murni berbasis kata (lexical),
+    tanpa memahami makna atau sinonim.
+  </p>
+  <div class="pipeline">
+    <span class="step">Query</span><span class="arrow">&rarr;</span>
+    <span class="step">TF-IDF Vectorizer</span><span class="arrow">&rarr;</span>
+    <span class="step">Cosine Similarity</span><span class="arrow">&rarr;</span>
+    <span class="step">Top-3 Pasal</span><span class="arrow">&rarr;</span>
+    <span class="step">Gemini Flash</span><span class="arrow">&rarr;</span>
+    <span class="step">Jawaban</span>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0; color:#1c3327;">Perbandingan</h2>
+  <div class="perbandingan-grid">
+    <div>
+      <strong>Embedding</strong>
+      <ul>
+        <li>&#10003; Semantic search &mdash; memahami makna kalimat</li>
+        <li>&#10003; Mengerti sinonim dan bahasa awam/parafrase</li>
+        <li>&#10007; Lebih lambat &mdash; perlu memanggil API embedding</li>
+        <li>&#10007; Bergantung pada layanan eksternal (butuh API key & koneksi)</li>
+      </ul>
+    </div>
+    <div>
+      <strong>TF-IDF</strong>
+      <ul>
+        <li>&#10003; Sangat cepat &mdash; dihitung lokal, tanpa panggilan API</li>
+        <li>&#10003; Berdasarkan kecocokan kata kunci, mudah dijelaskan &amp; diaudit</li>
+        <li>&#10007; Tidak memahami makna kalimat atau sinonim</li>
+        <li>&#10007; Rentan gagal pada kueri berbahasa awam/parafrase</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,40 +1,25 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Penelusuran Regulasi Digital - Hukum AI</title>
-    
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-
-    <div class="header">
-        <h1>Cari Hukum Digital</h1>
-        <p>Sistem Temu Kembali Informasi & Analisis Regulasi AI</p>
-    </div>
-
-    <div class="container">
-        <div class="search-box">
-            <input type="text" id="queryInput" placeholder="Ketik permasalahan hukum Anda di sini (misal: aturan terkait perlindungan data pribadi)...">
-            <button onclick="cariHukum()">Telusuri</button>
-        </div>
-
-        <div class="loading" id="loadingText">
-            Tunggu yah... 
-        </div>
-
-        <div class="result-container" id="resultBox">
-            <h3>Tinjauan Hukum (AI Generated)</h3>
-            <div class="answer" id="aiAnswer"></div>
-            
-            <h3>Landasan Regulasi</h3>
-            <div class="sources" id="sourceList"></div>
-        </div>
-    </div>
-
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}Home &mdash; Cari Hukum Digital{% endblock %}
+{% block content %}
+<div class="card intro-text">
+  <h2>Tentang Sistem Ini</h2>
+  <p>
+    Cari Hukum Digital adalah sistem tanya jawab seputar UU ITE yang dibangun
+    dengan pendekatan <strong>Retrieval Augmented Generation (RAG)</strong>.
+    Sistem ini tidak hanya menjawab pertanyaan hukum, tapi juga
+    memperlihatkan secara transparan <strong>proses Information Retrieval</strong>
+    di baliknya &mdash; sesuai kebutuhan mata kuliah Sistem Temu Kembali Informasi (STKI).
+  </p>
+  <p>Dua metode retrieval tersedia dan bisa dibandingkan langsung:</p>
+  <ul>
+    <li><strong>Embedding Gemini</strong> &mdash; pencarian semantik berbasis dense vector.</li>
+    <li><strong>TF-IDF</strong> &mdash; pencarian berbasis kecocokan kata kunci (lexical).</li>
+  </ul>
+  <p>
+    Buka halaman <strong>Chat</strong> untuk mulai bertanya dan memilih metode retrieval,
+    atau lihat halaman <strong>Evaluasi</strong> untuk melihat perbandingan akurasi kedua
+    metode, dan <strong>Tentang Metode</strong> untuk penjelasan cara kerja masing-masing.
+  </p>
+  <a href="{{ url_for('chat') }}" class="btn-primary" style="display:inline-block; padding:12px 24px; text-decoration:none;">Mulai Bertanya &rarr;</a>
+</div>
+{% endblock %}

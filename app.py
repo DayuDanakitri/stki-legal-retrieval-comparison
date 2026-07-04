@@ -1,155 +1,186 @@
-import os
-import json
-import sqlite3
-import numpy as np
-import time
-from flask import Flask, request, render_template, jsonify
-from dotenv import load_dotenv
+"""
+app.py
+======
+Server Flask untuk Sistem Tanya Jawab UU ITE berbasis RAG.
 
-# Standar SDK Gemini Terbaru
+Mendukung 3 mode retrieval yang dipilih user dari UI:
+- "embedding"  -> retrieval_embedding.retrieve()   (Gemini dense embedding)
+- "tfidf"      -> retrieval_tfidf.retrieve()       (TF-IDF + cosine similarity)
+- "compare"    -> menjalankan KEDUANYA, ditampilkan berdampingan
+
+Arsitektur sengaja dibuat modular: app.py TIDAK tahu detail implementasi
+masing-masing metode retrieval, cukup memanggil retrieve(query, k). Kalau nanti
+mau menambah metode lain (BM25, dsb), cukup buat retrieval_bm25.py baru dengan
+signature retrieve() yang sama, lalu daftarkan di _jalankan_satu_metode().
+"""
+
+import os
+import time
+import json
+from flask import Flask, request, render_template, jsonify
+
+from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
-# 1. KONFIGURASI
+import retrieval_embedding
+import retrieval_tfidf
+
 load_dotenv()
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
 app = Flask(__name__)
 client = genai.Client(api_key=GEMINI_API_KEY)
-DB_NAME = "hukum_rag.db"
 
-# ==========================================
-# FUNGSI RETRIEVAL (STKI)
-# ==========================================
-def hitung_cosine_similarity(vec1, vec2):
-    """Menghitung skor kemiripan antara dua vektor (kueri vs dokumen)"""
-    dot_product = np.dot(vec1, vec2)
-    norm_a = np.linalg.norm(vec1)
-    norm_b = np.linalg.norm(vec2)
-    if norm_a == 0 or norm_b == 0:
-        return 0.0
-    return dot_product / (norm_a * norm_b)
+EVAL_JSON_PATH = "hasil_evaluasi_lengkap.json"
 
-def get_top_k_dokumen(query_vector, k=3):
-    """Mengambil Top-K chunk pasal paling relevan dari SQLite."""
-    conn = sqlite3.connect(DB_NAME)
-    cursor = conn.cursor()
-    cursor.execute("SELECT pasal, teks_isi, vektor_embedding FROM dokumen_hukum")
-    rows = cursor.fetchall()
-    conn.close()
 
-    hasil_pencarian = []
-    for row in rows:
-        pasal, teks_isi, vektor_json = row
-        vektor_dokumen = np.array(json.loads(vektor_json))
+# =====================================================================
+# HALAMAN (VIEWS)
+# =====================================================================
 
-        skor_sim = hitung_cosine_similarity(query_vector, vektor_dokumen)
-
-        hasil_pencarian.append({
-            "pasal": pasal,
-            "teks_isi": teks_isi,
-            "skor": float(skor_sim)
-        })
-
-    hasil_pencarian = sorted(hasil_pencarian, key=lambda x: x["skor"], reverse=True)
-    return hasil_pencarian[:k]
-
-# ==========================================
-# RUTE FLASK (ANTARMUKA)
-# ==========================================
 @app.route("/")
-def index():
+def home():
     return render_template("index.html")
+
+
+@app.route("/chat")
+def chat():
+    return render_template("chat.html")
+
+
+@app.route("/evaluasi")
+def evaluasi():
+    return render_template("evaluasi.html")
+
+
+@app.route("/tentang")
+def tentang():
+    return render_template("tentang.html")
+
+
+# =====================================================================
+# API: DATA EVALUASI (dibaca dari file JSON yang di-dump fase3_evaluasi.py)
+# Tidak dihitung ulang di request -- cukup baca file statis.
+# =====================================================================
+
+@app.route("/api/evaluasi")
+def api_evaluasi():
+    if not os.path.exists(EVAL_JSON_PATH):
+        return jsonify({
+            "error": f"File '{EVAL_JSON_PATH}' belum ada. Jalankan fase3_evaluasi.py "
+                     f"(versi yang sudah menyimpan JSON) terlebih dahulu."
+        }), 404
+    with open(EVAL_JSON_PATH, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    return jsonify(data)
+
+
+# =====================================================================
+# GENERATION (Gemini Flash) - dipakai bersama oleh semua metode retrieval
+# =====================================================================
+
+def _generate_jawaban(kueri_user, top_dokumen):
+    konteks_gabungan = "\n\n".join(
+        [f"Sumber: {doc['pasal']}\nIsi Regulasi: {doc['teks_isi']}" for doc in top_dokumen]
+    )
+    prompt = f"""
+Anda adalah asisten hukum AI yang ramah dan objektif.
+Jawablah HANYA berdasarkan konteks regulasi yang diberikan.
+Jangan menggunakan pengetahuan di luar konteks.
+Jika informasi tidak ditemukan dalam konteks, katakan bahwa informasi tersebut tidak tersedia.
+
+Konteks Hukum:
+{konteks_gabungan}
+
+Pertanyaan:
+{kueri_user}
+"""
+    response_gen = None
+    for i in range(5):
+        try:
+            response_gen = client.models.generate_content(
+                model="gemini-2.5-flash",
+                contents=prompt,
+                config=types.GenerateContentConfig(temperature=0.2)
+            )
+            break
+        except Exception as e:
+            print(f"Generate gagal percobaan {i+1}: {e}")
+            time.sleep(5)
+    if response_gen is None:
+        raise RuntimeError("Model Gemini 2.5 Flash sedang mengalami high demand. Coba lagi.")
+    return response_gen.text
+
+
+_RETRIEVER = {
+    "embedding": retrieval_embedding.retrieve,
+    "tfidf": retrieval_tfidf.retrieve,
+}
+
+
+def _jalankan_satu_metode(metode, kueri_user):
+    """Menjalankan retrieval + generation untuk SATU metode, sambil mengukur waktu total."""
+    if metode not in _RETRIEVER:
+        raise ValueError(f"Metode tidak dikenal: {metode}")
+
+    start = time.perf_counter()
+    top_dokumen = _RETRIEVER[metode](kueri_user, k=3)
+    jawaban = _generate_jawaban(kueri_user, top_dokumen)
+    durasi = time.perf_counter() - start
+
+    return {
+        "metode": metode,
+        "top_retrieval": [
+            {"pasal": d["pasal"], "skor": round(d["skor"], 4)} for d in top_dokumen
+        ],
+        "jawaban": jawaban,
+        "waktu": round(durasi, 3)
+    }
+
 
 @app.route("/tanya", methods=["POST"])
 def tanya():
-    data = request.json
+    data = request.json or {}
     kueri_user = data.get("kueri")
+    metode = data.get("metode", "embedding")  # "embedding" | "tfidf" | "compare"
 
     if not kueri_user:
         return jsonify({"error": "Kueri tidak boleh kosong"}), 400
 
     try:
-        print("\n" + "="*50)
-        print(f"[LOG] USER BERTANYA: {kueri_user}")
+        print("\n" + "=" * 50)
+        print(f"[LOG] USER BERTANYA ({metode}): {kueri_user}")
 
-        # TAHAP 1: Embed Kueri User
-        print("[TAHAP 1] Mengeksekusi Gemini Embedding API (Task: RETRIEVAL_QUERY)...")
-        response_embed = None
-        for i in range(5):
-            try:
-                response_embed = client.models.embed_content(
-                    model="gemini-embedding-001",
-                    contents=kueri_user,
-                    config=types.EmbedContentConfig(
-                        task_type="RETRIEVAL_QUERY"
-                    )
-                )
-                break
-            except Exception as e:
-                print(f"Percobaan {i+1} gagal")
-                print(e)
-                time.sleep(5)
-
-        vektor_kueri = np.array(response_embed.embeddings[0].values)
-        print(f"  -> Output: Vektor kueri sepanjang {len(vektor_kueri)} dimensi.")
-
-        # TAHAP 2: Retrieval Dokumen Hukum
-        print("[TAHAP 2] Mencari kemiripan Cosine Similarity dengan database SQLite...")
-        top_dokumen = get_top_k_dokumen(vektor_kueri, k=3)
-        print(f"  -> Output: Ditemukan {len(top_dokumen)} pasal relevan:")
-        for d in top_dokumen:
-            print(f"     - {d['pasal']} (Skor Kemiripan: {d['skor']:.4f})")
-
-        # TAHAP 3: Penggabungan Konteks
-        konteks_gabungan = "\n\n".join([f"Sumber: {doc['pasal']}\nIsi Regulasi: {doc['teks_isi']}" for doc in top_dokumen])
-
-        print("\n===== KONTEKS YANG DIKIRIM KE GEMINI =====")
-        print(konteks_gabungan)
-        print("==========================================\n")
-
-        # TAHAP 4: Generation
-        print("[TAHAP 4] Mengeksekusi Gemini 2.5 Flash untuk generate jawaban...")
-        prompt = f"""
-        Anda adalah asisten hukum AI yang ramah dan objektif.
-        Jawablah HANYA berdasarkan konteks regulasi yang diberikan.
-        Jangan menggunakan pengetahuan di luar konteks.
-        Jika informasi tidak ditemukan dalam konteks, katakan bahwa informasi tersebut tidak tersedia.
-        Konteks Hukum:
-        {konteks_gabungan}
-        Pertanyaan:
-        {kueri_user}
-        """
-
-        response_gen = None
-        for i in range(5):
-            try:
-                response_gen = client.models.generate_content(
-                    model="gemini-2.5-flash",
-                    contents=prompt,
-                    config=types.GenerateContentConfig(
-                        temperature=0.2
-                    )
-                )
-                break
-            except Exception as e:
-                print(f"Generate gagal percobaan {i+1}")
-                print(e)
-                time.sleep(5)
-
-        if response_gen is None:
+        if metode == "compare":
+            hasil_embedding = _jalankan_satu_metode("embedding", kueri_user)
+            hasil_tfidf = _jalankan_satu_metode("tfidf", kueri_user)
             return jsonify({
-                "error": "Model Gemini 2.5 Flash sedang mengalami high demand. Silakan coba lagi beberapa saat."
-            }), 503
+                "mode": "compare",
+                "embedding": hasil_embedding,
+                "tfidf": hasil_tfidf
+            })
+        else:
+            hasil = _jalankan_satu_metode(metode, kueri_user)
+            return jsonify({"mode": "single", **hasil})
 
-        print(f"  -> Output Jawaban AI: {response_gen.text[:100]}... (dipotong)")
-        print("="*50 + "\n")
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
-        return jsonify({
-            "jawaban": response_gen.text,
-            "sumber": top_dokumen
-        })
 
+# =====================================================================
+# API: PERHITUNGAN MANUAL TF-IDF (tombol "Lihat Perhitungan Manual")
+# =====================================================================
+
+@app.route("/manual_tfidf", methods=["POST"])
+def manual_tfidf():
+    data = request.json or {}
+    kueri_user = data.get("kueri")
+    if not kueri_user:
+        return jsonify({"error": "Kueri tidak boleh kosong"}), 400
+    try:
+        hasil = retrieval_tfidf.hitung_manual(kueri_user)
+        return jsonify(hasil)
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 

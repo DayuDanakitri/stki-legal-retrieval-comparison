@@ -1,0 +1,277 @@
+[
+  {
+    "kueri": "Apa hukuman menyebarkan konten asusila secara online?",
+    "ground_truth": [
+      "Pasal 27",
+      "Pasal 45"
+    ],
+    "metode_tfidf": {
+      "waktu_eksekusi_detik": 6.015,
+      "jumlah_token_konteks": 199,
+      "sumber_retrieval": [
+        {
+          "pasal": "Pasal 29",
+          "skor": 0.052572571145443614
+        },
+        {
+          "pasal": "Pasal 28",
+          "skor": 0.03709041062420754
+        },
+        {
+          "pasal": "Pasal 45B",
+          "skor": 0.034836470907799885
+        }
+      ],
+      "pasal_terdeteksi": [],
+      "is_correct": false,
+      "is_hallucination": false,
+      "jawaban": "Informasi tersebut tidak ditemukan pada dokumen hukum yang tersedia."
+    }
+  },
+  {
+    "kueri": "Ringkas semua jenis pelanggaran yang diatur dalam Pasal 27 UU ITE",
+    "ground_truth": [
+      "Pasal 27"
+    ],
+    "metode_tfidf": {
+      "waktu_eksekusi_detik": 3.237,
+      "jumlah_token_konteks": 763,
+      "sumber_retrieval": [
+        {
+          "pasal": "Pasal 45A",
+          "skor": 0.13280254224745486
+        },
+        {
+          "pasal": "Pasal 45",
+          "skor": 0.13117227888053282
+        },
+        {
+          "pasal": "Pasal 27",
+          "skor": 0.12073208923330407
+        }
+      ],
+      "pasal_terdeteksi": [
+        "Pasal 27"
+      ],
+      "is_correct": true,
+      "is_hallucination": false,
+      "jawaban": "Pasal 27 Undang-Undang ITE mengatur jenis pelanggaran sebagai berikut:\n\n1.  Setiap Orang yang dengan sengaja dan tanpa hak menyiarkan, mempertunjukkan, mendistribusikan, mentransmisikan, dan/atau membuat dapat diaksesnya Informasi Elektronik dan/atau Dokumen Elektronik yang memiliki muatan yang melanggar kesusilaan untuk diketahui umum (Pasal 27 ayat (1)).\n2.  Setiap Orang yang dengan sengaja dan tanpa hak mendistribusikan, mentransmisikan, dan/atau membuat dapat diaksesnya Informasi Elektronik dan/atau Dokumen Elektronik yang memiliki muatan perjudian (Pasal 27 ayat (2))."
+    }
+  },
+  {
+    "kueri": "Apa bedanya Pasal 27A dan Pasal 27B?",
+    "ground_truth": [
+      "Pasal 27A",
+      "Pasal 27B"
+    ],
+    "metode_tfidf": {
+      "waktu_eksekusi_detik": 13.149,
+      "jumlah_token_konteks": 615,
+      "sumber_retrieval": [
+        {
+          "pasal": "Pasal 27A",
+          "skor": 0.13792598060082759
+        },
+        {
+          "pasal": "Pasal 45",
+          "skor": 0.09868231622433869
+        },
+        {
+          "pasal": "Pasal 45B",
+          "skor": 0.07471420382762875
+        }
+      ],
+      "pasal_terdeteksi": [
+        "Pasal 27A",
+        "Pasal 27B",
+        "Pasal 45"
+      ],
+      "is_correct": true,
+      "is_hallucination": true,
+      "jawaban": "Perbedaan antara Pasal 27A dan Pasal 27B berdasarkan dokumen hukum yang tersedia adalah sebagai berikut:\n\n*   **Pasal 27A** (sebagaimana disebutkan dalam Sumber: Pasal 27A dan dirujuk dalam Pasal 45 ayat (4)) berkaitan dengan tindakan \"Setiap Orang dengan sengaja menyerang kehormatan atau nama baik orang lain dengan cara menuduhkan suatu hal, dengan maksud supaya hal tersebut diketahui umum dalam bentuk Informasi Elektronik dan/ atau Dokumen Elektronik yang dilakukan melalui Sistem Elektronik.\"\n    *   Pidana untuk pelanggaran Pasal 27A adalah pidana penjara paling lama 2 (dua) tahun dan/atau denda paling banyak Rp400.000.000,00 (empat ratus juta rupiah), sebagaimana diatur dalam Pasal 45 ayat (4).\n\n*   **Pasal 27B** tidak dijelaskan isinya secara langsung dalam konteks sebagai sumber tersendiri, namun perbuatan yang dimaksud dalam Pasal 27B ayat (1) dan Pasal 27B ayat (2) dijelaskan melalui Pasal 45:\n    *   **Pasal 27B ayat (1)** (sebagaimana dirujuk dalam Pasal 45 ayat (8)) berkaitan dengan tindakan mendistribusikan dan/atau mentransmisikan Informasi Elektronik dan/atau Dokumen Elektronik dengan maksud untuk menguntungkan diri sendiri atau orang lain secara melawan hukum, dengan **memaksa orang dengan ancaman kekerasan** untuk:\n        *   Memberikan suatu barang, atau\n        *   Memberi utang, membuat pengakuan utang, atau menghapuskan piutang.\n        *   Pidana untuk perbuatan ini adalah pidana penjara paling lama 6 (enam) tahun dan/atau denda paling banyak Rp1.000.000.000,00 (satu miliar rupiah), sebagaimana diatur dalam Pasal 45 ayat (8).\n    *   **Pasal 27B ayat (2)** (sebagaimana dirujuk dalam Pasal 45 ayat (10)) berkaitan dengan tindakan mendistribusikan dan/atau mentransmisikan Informasi Elektronik dan/atau Dokumen Elektronik dengan maksud untuk menguntungkan diri sendiri atau orang lain secara melawan hukum, dengan **ancaman pencemaran atau dengan ancaman akan membuka rahasia**, memaksa orang supaya:\n        *   Memberikan suatu barang, atau\n        *   Memberi utang, membuat pengakuan utang, atau menghapuskan piutang.\n        *   Pidana untuk perbuatan ini adalah pidana penjara paling lama 6 (enam) tahun dan/atau denda paling banyak Rp1.000.000.000,00 (satu miliar rupiah), sebagaimana diatur dalam Pasal 45 ayat (10).\n\nSecara ringkas, Pasal 27A mengatur mengenai perbuatan menyerang kehormatan atau nama baik (pencemaran nama baik) melalui informasi elektronik, sedangkan Pasal 27B mengatur mengenai perbuatan pemaksaan atau pengancaman dengan tujuan keuntungan secara melawan hukum melalui informasi elektronik."
+    }
+  },
+  {
+    "kueri": "Apakah mengancam orang lewat WhatsApp bisa dipidana?",
+    "ground_truth": [
+      "Pasal 29",
+      "Pasal 45B"
+    ],
+    "metode_tfidf": {
+      "waktu_eksekusi_detik": 5.955,
+      "jumlah_token_konteks": 838,
+      "sumber_retrieval": [
+        {
+          "pasal": "Pasal 45",
+          "skor": 0.1561747412699167
+        },
+        {
+          "pasal": "Pasal 45A",
+          "skor": 0.1177103902957649
+        },
+        {
+          "pasal": "Pasal 27B",
+          "skor": 0.10979233866958553
+        }
+      ],
+      "pasal_terdeteksi": [
+        "Pasal 27B",
+        "Pasal 45"
+      ],
+      "is_correct": false,
+      "is_hallucination": true,
+      "jawaban": "Ya, mengancam orang lewat WhatsApp bisa dipidana jika memenuhi unsur-unsur yang diatur dalam hukum yang tersedia.\n\nBerdasarkan konteks hukum yang diberikan:\n1.  **Mengancam dengan kekerasan untuk keuntungan secara melawan hukum:** Setiap Orang yang dengan sengaja dan tanpa hak mendistribusikan dan/atau mentransmisikan Informasi Elektronik dan/atau Dokumen Elektronik (termasuk melalui WhatsApp), dengan maksud untuk menguntungkan diri sendiri atau orang lain secara melawan hukum, memaksa orang dengan **ancaman kekerasan** untuk memberikan suatu barang, memberi utang, membuat pengakuan utang, atau menghapuskan piutang, dipidana dengan pidana penjara paling lama 6 (enam) tahun dan/atau denda paling banyak Rp1.000.000.000,00 (satu miliar rupiah). Hal ini diatur dalam Pasal 45 ayat (8) yang merujuk pada Pasal 27B ayat (1).\n2.  **Mengancam dengan pencemaran atau membuka rahasia untuk keuntungan secara melawan hukum:** Setiap Orang yang dengan sengaja dan tanpa hak mendistribusikan dan/atau mentransmisikan Informasi Elektronik dan/atau Dokumen Elektronik (termasuk melalui WhatsApp), dengan maksud untuk menguntungkan diri sendiri atau orang lain secara melawan hukum, dengan **ancaman pencemaran atau dengan ancaman akan membuka rahasia**, memaksa orang supaya memberikan suatu barang atau terkait utang, dipidana dengan pidana penjara paling lama 6 (enam) tahun dan/atau denda paling banyak Rp1.000.000.000,00 (satu miliar rupiah). Hal ini diatur dalam Pasal 45 ayat (10) yang merujuk pada Pasal 27B ayat (2). Tindak pidana ini hanya dapat dituntut atas pengaduan korban tindak pidana, sebagaimana disebutkan dalam Pasal 45 ayat (11)."
+    }
+  },
+  {
+    "kueri": "Bandingkan hukuman untuk pencemaran nama baik vs pemerasan online",
+    "ground_truth": [
+      "Pasal 27A",
+      "Pasal 27B",
+      "Pasal 45"
+    ],
+    "metode_tfidf": {
+      "waktu_eksekusi_detik": 6.919,
+      "jumlah_token_konteks": 698,
+      "sumber_retrieval": [
+        {
+          "pasal": "Pasal 27A",
+          "skor": 0.1814518233924366
+        },
+        {
+          "pasal": "Pasal 27B",
+          "skor": 0.07076561543130389
+        },
+        {
+          "pasal": "Pasal 45",
+          "skor": 0.06954011368268552
+        }
+      ],
+      "pasal_terdeteksi": [
+        "Pasal 27A",
+        "Pasal 27B",
+        "Pasal 45"
+      ],
+      "is_correct": true,
+      "is_hallucination": false,
+      "jawaban": "Berdasarkan dokumen hukum yang tersedia:\n\n1.  **Pencemaran nama baik**:\n    *   Tindakan menyerang kehormatan atau nama baik orang lain dengan cara menuduhkan suatu hal, dengan maksud supaya hal tersebut diketahui umum dalam bentuk Informasi Elektronik dan/atau Dokumen Elektronik yang dilakukan melalui Sistem Elektronik sebagaimana dimaksud dalam Pasal 27A, dipidana dengan pidana penjara paling lama 2 (dua) tahun dan/atau denda paling banyak Rp400.000.000,00 (empat ratus juta rupiah) sebagaimana diatur dalam Pasal 45 ayat (4).\n    *   Apabila perbuatan tersebut tidak dapat dibuktikan kebenarannya dan bertentangan dengan apa yang diketahui padahal telah diberi kesempatan untuk membuktikannya, dipidana karena fitnah dengan pidana penjara paling lama 4 (empat) tahun dan/atau denda paling banyak Rp750.000.000,00 (tujuh ratus lima puluh juta rupiah) sebagaimana diatur dalam Pasal 45 ayat (6).\n\n2.  **Pemerasan online**:\n    *   Tindakan mendistribusikan dan/atau mentransmisikan Informasi Elektronik dan/atau Dokumen Elektronik, dengan maksud untuk menguntungkan diri sendiri atau orang lain secara melawan hukum, memaksa orang dengan ancaman kekerasan untuk memberikan suatu barang atau memberi utang, membuat pengakuan utang, atau menghapuskan piutang sebagaimana dimaksud dalam Pasal 27B ayat (1), dipidana dengan pidana penjara paling lama 6 (enam) tahun dan/atau denda paling banyak Rp1.000.000.000,00 (satu miliar rupiah) sebagaimana diatur dalam Pasal 45 ayat (8).\n    *   Tindakan mendistribusikan dan/atau mentransmisikan Informasi Elektronik dan/atau Dokumen Elektronik, dengan maksud untuk menguntungkan diri sendiri atau orang lain secara melawan hukum, dengan ancaman pencemaran atau dengan ancaman akan membuka rahasia, memaksa orang supaya memberikan suatu barang atau memberi utang, membuat pengakuan utang, atau menghapuskan piutang sebagaimana dimaksud dalam Pasal 27B ayat (2), dipidana dengan pidana penjara paling lama 6 (enam) tahun dan/atau denda paling banyak Rp1.000.000.000,00 (satu miliar rupiah) sebagaimana diatur dalam Pasal 45 ayat (10).\n\n**Perbandingan hukuman**:\nHukuman untuk pemerasan online (Pasal 45 ayat (8) dan (10)) lebih berat dibandingkan dengan pencemaran nama baik (Pasal 45 ayat (4)). Pidana penjara untuk pemerasan online adalah paling lama 6 (enam) tahun dan/atau denda paling banyak Rp1.000.000.000,00, sementara untuk pencemaran nama baik adalah paling lama 2 (dua) tahun dan/atau denda paling banyak Rp400.000.000,00 (atau paling lama 4 tahun penjara dan denda paling banyak Rp750.000.000,00 jika terbukti fitnah)."
+    }
+  },
+  {
+    "kueri": "Apakah penghinaan lewat TikTok termasuk Pasal 27A?",
+    "ground_truth": [
+      "Pasal 27A"
+    ],
+    "metode_tfidf": {
+      "waktu_eksekusi_detik": 5.952,
+      "jumlah_token_konteks": 615,
+      "sumber_retrieval": [
+        {
+          "pasal": "Pasal 27A",
+          "skor": 0.19661055942519545
+        },
+        {
+          "pasal": "Pasal 45",
+          "skor": 0.037045931199688895
+        },
+        {
+          "pasal": "Pasal 45B",
+          "skor": 0.032055106526549984
+        }
+      ],
+      "pasal_terdeteksi": [
+        "Pasal 27A"
+      ],
+      "is_correct": true,
+      "is_hallucination": false,
+      "jawaban": "Ya, perbuatan \"penghinaan lewat TikTok\" dapat termasuk dalam Pasal 27A jika perbuatan tersebut dilakukan dengan sengaja menyerang kehormatan atau nama baik orang lain dengan cara menuduhkan suatu hal, dengan maksud supaya hal tersebut diketahui umum dalam bentuk Informasi Elektronik dan/atau Dokumen Elektronik yang dilakukan melalui Sistem Elektronik.\n\nHal ini sesuai dengan rumusan Pasal 27A: \"Setiap Orang dengan sengaja menyerang kehormatan atau nama baik orang lain dengan cara menuduhkan suatu hal, dengan maksud supaya hal tersebut diketahui umum dalam bentuk Informasi Elektronik dan/ atau Dokumen Elektronik yang dilakukan melalui Sistem Elektronik.\""
+    }
+  },
+  {
+    "kueri": "Kalau menghina lewat Facebook bagaimana hukumannya?",
+    "ground_truth": [
+      "Pasal 27A",
+      "Pasal 45"
+    ],
+    "metode_tfidf": {
+      "waktu_eksekusi_detik": 6.225,
+      "jumlah_token_konteks": 755,
+      "sumber_retrieval": [
+        {
+          "pasal": "Pasal 45",
+          "skor": 0.0
+        },
+        {
+          "pasal": "Pasal 45A",
+          "skor": 0.0
+        },
+        {
+          "pasal": "Pasal 45B",
+          "skor": 0.0
+        }
+      ],
+      "pasal_terdeteksi": [
+        "Pasal 45"
+      ],
+      "is_correct": true,
+      "is_hallucination": false,
+      "jawaban": "Berdasarkan dokumen hukum yang tersedia:\n\nSetiap Orang yang dengan sengaja menyerang kehormatan atau nama baik orang lain dengan cara menuduhkan suatu hal, dengan maksud supaya hal tersebut diketahui umum dalam bentuk Informasi Elektronik dan/atau Dokumen Elektronik yang dilakukan melalui Sistem Elektronik (seperti Facebook), dipidana dengan pidana penjara paling lama 2 (dua) tahun dan/atau denda paling banyak Rp400.000.000,00 (empat ratus juta rupiah), sebagaimana diatur dalam Pasal 45 ayat (4).\n\nKetentuan tersebut merupakan tindak pidana aduan yang hanya dapat dituntut atas pengaduan korban atau orang yang terkena tindak pidana dan bukan oleh badan hukum, sebagaimana disebutkan dalam Pasal 45 ayat (5).\n\nDalam hal perbuatan tersebut tidak dapat dibuktikan kebenarannya dan bertentangan dengan apa yang diketahui padahal telah diberi kesempatan untuk membuktikannya, pelaku dipidana karena fitnah dengan pidana penjara paling lama 4 (empat) tahun dan/atau denda paling banyak Rp750.000.000,00 (tujuh ratus lima puluh juta rupiah), sesuai dengan Pasal 45 ayat (6).\n\nPerbuatan tersebut tidak dipidana jika dilakukan untuk kepentingan umum atau dilakukan karena terpaksa membela diri, sebagaimana diatur dalam Pasal 45 ayat (7)."
+    }
+  },
+  {
+    "kueri": "Apa itu sertifikat elektronik?",
+    "ground_truth": [
+      "DILUAR_CAKUPAN"
+    ],
+    "metode_tfidf": {
+      "waktu_eksekusi_detik": 1.868,
+      "jumlah_token_konteks": 218,
+      "sumber_retrieval": [
+        {
+          "pasal": "Pasal 28",
+          "skor": 0.07942025680273689
+        },
+        {
+          "pasal": "Pasal 27A",
+          "skor": 0.06984750871056458
+        },
+        {
+          "pasal": "Pasal 27",
+          "skor": 0.06326170028127352
+        }
+      ],
+      "pasal_terdeteksi": [],
+      "is_correct": true,
+      "is_hallucination": false,
+      "jawaban": "Informasi tersebut tidak ditemukan pada dokumen hukum yang tersedia."
+    }
+  },
+  {
+    "kueri": "Bagaimana aturan tanda tangan elektronik?",
+    "ground_truth": [
+      "DILUAR_CAKUPAN"
+    ],
+    "metode_tfidf": {
+      "waktu_eksekusi_detik": 1.849,
+      "jumlah_token_konteks": 218,
+      "sumber_retrieval": [
+        {
+          "pasal": "Pasal 28",
+          "skor": 0.2141462863814491
+        },
+        {
+          "pasal": "Pasal 27A",
+          "skor": 0.18833462904199366
+        },
+        {
+          "pasal": "Pasal 27",
+          "skor": 0.17057686200964475
+        }
+      ],
+      "pasal_terdeteksi": [],
+      "is_correct": true,
+      "is_hallucination": false,
+      "jawaban": "Informasi tersebut tidak ditemukan pada dokumen hukum yang tersedia."
+    }
+  }
+]

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Cari Hukum Digital{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="site-header">
+  <h1>Cari Hukum Digital</h1>
+  <p class="subtitle">Sistem Tanya Jawab UU ITE &mdash; Berbasis Retrieval Augmented Generation</p>
+  <nav class="site-nav">
+    <a href="{{ url_for('home') }}" class="{{ 'active' if request.path == '/' else '' }}">Home</a>
+    <a href="{{ url_for('chat') }}" class="{{ 'active' if request.path == '/chat' else '' }}">Chat</a>
+    <a href="{{ url_for('evaluasi') }}" class="{{ 'active' if request.path == '/evaluasi' else '' }}">Evaluasi</a>
+    <a href="{{ url_for('tentang') }}" class="{{ 'active' if request.path == '/tentang' else '' }}">Tentang Metode</a>
+  </nav>
+</header>
+<main class="site-main">
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

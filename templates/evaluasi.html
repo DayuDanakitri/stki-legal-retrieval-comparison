@@ -1,0 +1,308 @@
+{% extends "base.html" %}
+{% block title %}Evaluasi — Cari Hukum Digital{% endblock %}
+
+{% block content %}
+
+<div class="card">
+
+    <h2 style="margin-top:0;color:#1c3327;">
+        Hasil Evaluasi Sistem
+    </h2>
+
+    <p style="color:#666">
+        Data dibaca langsung dari
+        <code>hasil_evaluasi_lengkap.json</code>.
+        Halaman ini hanya menampilkan hasil evaluasi yang telah dihitung oleh
+        <code>fase3_evaluasi.py</code>.
+    </p>
+
+    <div id="evalContainer">
+        <p>Memuat data evaluasi...</p>
+    </div>
+
+</div>
+
+<script>
+
+async function muatEvaluasi(){
+
+    const container=document.getElementById("evalContainer");
+
+    try{
+
+        const res=await fetch("/api/evaluasi");
+        const data=await res.json();
+
+        if(!res.ok){
+            throw new Error(data.error);
+        }
+
+        //---------------------------------------
+        // Shortcut
+        //---------------------------------------
+
+        const mrr=data.mrr_global;
+        const waktu=data.waktu_komputasi;
+        const rekap=data.rekap_multi_k;
+        const query=data.log_per_query;
+        const negative=data.log_negative_test;
+
+        //---------------------------------------
+        // Ringkasan
+        //---------------------------------------
+
+        let html=`
+
+        <h3>Ringkasan Evaluasi</h3>
+
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Metrik</th>
+                    <th>Embedding</th>
+                    <th>TF-IDF</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td><b>MRR</b></td>
+                    <td>${mrr.gemini.toFixed(4)}</td>
+                    <td>${mrr.tfidf.toFixed(4)}</td>
+                </tr>
+
+                <tr>
+                    <td><b>Rata-rata Waktu (detik)</b></td>
+                    <td>${waktu.rata_rata_gemini.toFixed(4)}</td>
+                    <td>${waktu.rata_rata_tfidf.toFixed(4)}</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+        `;
+
+        //---------------------------------------
+        // Precision Recall F1
+        //---------------------------------------
+
+        html+=`<h3>Evaluasi Multi-K</h3>`;
+
+        ["1","3","5"].forEach(k=>{
+
+            const g=rekap[k].gemini;
+            const t=rekap[k].tfidf;
+
+            html+=`
+
+            <h4>K = ${k}</h4>
+
+            <table class="table table-bordered">
+
+            <thead>
+
+            <tr>
+
+                <th>Metrik</th>
+                <th>Embedding</th>
+                <th>TF-IDF</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td>Precision</td>
+
+                    <td>${g.p.toFixed(4)}</td>
+
+                    <td>${t.p.toFixed(4)}</td>
+
+                </tr>
+
+                <tr>
+
+                    <td>Recall</td>
+
+                    <td>${g.r.toFixed(4)}</td>
+
+                    <td>${t.r.toFixed(4)}</td>
+
+                </tr>
+
+                <tr>
+
+                    <td>F1 Score</td>
+
+                    <td>${g.f1.toFixed(4)}</td>
+
+                    <td>${t.f1.toFixed(4)}</td>
+
+                </tr>
+
+                <tr>
+
+                    <td>NDCG</td>
+
+                    <td>${g.ndcg.toFixed(4)}</td>
+
+                    <td>${t.ndcg.toFixed(4)}</td>
+
+                </tr>
+
+            </tbody>
+
+            </table>
+
+            `;
+
+        });
+
+        //---------------------------------------
+        // Semua Query
+        //---------------------------------------
+
+        html+=`
+
+        <h3>Hasil Seluruh Query</h3>
+
+        <table class="table table-bordered">
+
+        <thead>
+
+        <tr>
+
+            <th>No</th>
+            <th>Kategori</th>
+            <th>Query</th>
+            <th>MRR Embedding</th>
+            <th>MRR TF-IDF</th>
+            <th>Waktu Embedding</th>
+            <th>Waktu TF-IDF</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        `;
+
+        query.forEach((q,index)=>{
+
+            html+=`
+
+            <tr>
+
+                <td>${index+1}</td>
+
+                <td>${q.kategori}</td>
+
+                <td>${q.kueri}</td>
+
+                <td>${q.mrr_gemini.toFixed(4)}</td>
+
+                <td>${q.mrr_tfidf.toFixed(4)}</td>
+
+                <td>${q.gemini_time.toFixed(4)}</td>
+
+                <td>${q.tfidf_time.toFixed(4)}</td>
+
+            </tr>
+
+            `;
+
+        });
+
+        html+=`
+
+        </tbody>
+
+        </table>
+
+        `;
+
+        //---------------------------------------
+        // Negative Test
+        //---------------------------------------
+
+        if(negative.length>0){
+
+            html+=`
+
+            <h3>Negative Test</h3>
+
+            <table class="table table-bordered">
+
+            <thead>
+
+            <tr>
+
+                <th>Query</th>
+
+                <th>Max Similarity Embedding</th>
+
+                <th>Max Similarity TF-IDF</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            `;
+
+            negative.forEach(n=>{
+
+                html+=`
+
+                <tr>
+
+                    <td>${n.kueri}</td>
+
+                    <td>${n.max_sim_gemini.toFixed(4)}</td>
+
+                    <td>${n.max_sim_tfidf.toFixed(4)}</td>
+
+                </tr>
+
+                `;
+
+            });
+
+            html+=`
+
+            </tbody>
+
+            </table>
+
+            `;
+
+        }
+
+        container.innerHTML=html;
+
+    }
+
+    catch(err){
+
+        container.innerHTML=`
+        <p style="color:red">
+            ${err.message}
+        </p>
+        `;
+
+    }
+
+}
+
+muatEvaluasi();
+
+</script>
+
+{% endblock %}

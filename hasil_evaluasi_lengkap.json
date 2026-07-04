@@ -48,15 +48,15 @@
     "gemini": 0.8863636363636364
   },
   "waktu_komputasi": {
-    "rata_rata_tfidf": 0.0024668333353474736,
-    "rata_rata_gemini": 0.5669944249869635
+    "rata_rata_tfidf": 0.002014575021651884,
+    "rata_rata_gemini": 0.4686137083529805
   },
   "log_per_query": [
     {
       "kueri": "hukum menyebarkan berita bohong atau hoaks yang merugikan konsumen",
       "kategori": "BAKU",
-      "tfidf_time": 0.002768100006505847,
-      "gemini_time": 0.6971896999748424,
+      "tfidf_time": 0.0038711000233888626,
+      "gemini_time": 0.563988900044933,
       "mrr_tfidf": 1.0,
       "mrr_gemini": 1.0,
       "tfidf_k1": {
@@ -99,8 +99,8 @@
     {
       "kueri": "hukuman menyebar konten asusila atau pornografi",
       "kategori": "BAKU",
-      "tfidf_time": 0.0025621000677347183,
-      "gemini_time": 0.6118734000483528,
+      "tfidf_time": 0.0020753999706357718,
+      "gemini_time": 0.4708960000425577,
       "mrr_tfidf": 0.3333333333333333,
       "mrr_gemini": 1.0,
       "tfidf_k1": {
@@ -143,8 +143,8 @@
     {
       "kueri": "mengancam orang lain secara elektronik",
       "kategori": "BAKU",
-      "tfidf_time": 0.0030020999256521463,
-      "gemini_time": 0.6091588999843225,
+      "tfidf_time": 0.0018936002161353827,
+      "gemini_time": 0.4771898000035435,
       "mrr_tfidf": 0.2,
       "mrr_gemini": 1.0,
       "tfidf_k1": {
@@ -187,8 +187,8 @@
     {
       "kueri": "memeras orang dengan ancaman menyebarkan rahasia",
       "kategori": "BAKU",
-      "tfidf_time": 0.0019478999311104417,
-      "gemini_time": 0.509574200026691,
+      "tfidf_time": 0.001994800055399537,
+      "gemini_time": 0.4724036001134664,
       "mrr_tfidf": 1.0,
       "mrr_gemini": 1.0,
       "tfidf_k1": {
@@ -231,8 +231,8 @@
     {
       "kueri": "kena pasal apa kalau sebar video gak senonoh di grup WA",
       "kategori": "AWAM",
-      "tfidf_time": 0.0018430000636726618,
-      "gemini_time": 0.5097556000109762,
+      "tfidf_time": 0.0017556999810039997,
+      "gemini_time": 0.4722180000972003,
       "mrr_tfidf": 1.0,
       "mrr_gemini": 1.0,
       "tfidf_k1": {
@@ -275,8 +275,8 @@
     {
       "kueri": "bisa dipenjara gak kalau nakut-nakutin orang lewat chat",
       "kategori": "AWAM",
-      "tfidf_time": 0.0021464999299496412,
-      "gemini_time": 0.510216600028798,
+      "tfidf_time": 0.0017383999656885862,
+      "gemini_time": 0.47655669995583594,
       "mrr_tfidf": 0.0,
       "mrr_gemini": 1.0,
       "tfidf_k1": {
@@ -319,8 +319,8 @@
     {
       "kueri": "nyebar kabar bohong di medsos sampai bikin orang rugi uang, hukumannya apa",
       "kategori": "AWAM",
-      "tfidf_time": 0.0023407000117003918,
-      "gemini_time": 0.508078399929218,
+      "tfidf_time": 0.0018400000408291817,
+      "gemini_time": 0.45968560012988746,
       "mrr_tfidf": 1.0,
       "mrr_gemini": 1.0,
       "tfidf_k1": {
@@ -363,8 +363,8 @@
     {
       "kueri": "apa saja pelanggaran yang berkaitan dengan judi online",
       "kategori": "AMBIGU",
-      "tfidf_time": 0.0023453000467270613,
-      "gemini_time": 0.5082186999497935,
+      "tfidf_time": 0.001843899954110384,
+      "gemini_time": 0.43766719987615943,
       "mrr_tfidf": 1.0,
       "mrr_gemini": 1.0,
       "tfidf_k1": {
@@ -407,8 +407,8 @@
     {
       "kueri": "pasal apa saja yang mengatur ujaran kebencian berdasarkan SARA",
       "kategori": "AMBIGU",
-      "tfidf_time": 0.003118499997071922,
-      "gemini_time": 0.812418399960734,
+      "tfidf_time": 0.0009836000390350819,
+      "gemini_time": 0.43436049995943904,
       "mrr_tfidf": 1.0,
       "mrr_gemini": 0.5,
       "tfidf_k1": {
@@ -451,8 +451,8 @@
     {
       "kueri": "ancaman pidana bagi yang menuduh nama baik orang lain lewat sistem elektronik",
       "kategori": "SPESIFIK",
-      "tfidf_time": 0.0032868999987840652,
-      "gemini_time": 0.4390103999758139,
+      "tfidf_time": 0.001944500021636486,
+      "gemini_time": 0.4419312998652458,
       "mrr_tfidf": 1.0,
       "mrr_gemini": 1.0,
       "tfidf_k1": {
@@ -495,8 +495,8 @@
     {
       "kueri": "berapa lama hukuman penjara untuk pemerasan online dengan ancaman kekerasan",
       "kategori": "SPESIFIK",
-      "tfidf_time": 0.0021564000053331256,
-      "gemini_time": 0.4816117000300437,
+      "tfidf_time": 0.0024266999680548906,
+      "gemini_time": 0.4746734001673758,
       "mrr_tfidf": 0.5,
       "mrr_gemini": 0.25,
       "tfidf_k1": {
